@@ -3,6 +3,7 @@ import socket
 from typing import Annotated
 
 from fastapi import FastAPI, Query
+from fastapi.responses import PlainTextResponse
 
 app = FastAPI(title="f01 BMI 计算器")
 
@@ -33,3 +34,8 @@ def bmi(
     else:
         level = "肥胖"
     return {"bmi": round(value, 1), "level": level}
+
+
+@app.get("/api/complex_call", response_class=PlainTextResponse)
+def complex_call():
+    return "i-am-f01-call-[]"
